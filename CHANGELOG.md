@@ -43,22 +43,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   downloads are not recorded in `wwctl node status`; a DHCP rule
   that hands UEFI HTTP boot clients this URL starts iPXE instead of shim and
   GRUB. #2348
-- `wwctl vault encrypt VAULTID` encrypts a value under the password for the
-  given vault ID, producing a `WWVAULT[v1:VAULTID:BASE64]` ciphertext suitable
-  for committing in place of a plaintext secret. `wwctl vault decrypt` inverts
-  it, selecting the password from the vault ID the ciphertext carries.
-  Whole-file encryption and decryption are supported as well, and `--file -`
-  reads all of standard input, byte for byte. Standard input otherwise holds a
-  single line: input beyond the first line is an error rather than being
-  silently truncated.
-- Overlay templates gain a `decrypt` function that decrypts a `WWVAULT`
-- `wwctl encrypt KEYID` encrypts a value under the password for the given key
-  ID, producing a `WWENC[v1:KEYID:BASE64]` ciphertext suitable for committing
-  in place of a plaintext secret. `wwctl decrypt` inverts it, selecting the
-  password from the key ID the ciphertext carries. Whole-file encryption and
-  decryption are supported as well, and `--file -` reads all of standard
-  input, byte for byte. Standard input otherwise holds a single line: input
-  beyond the first line is an error rather than being silently truncated.
 - `wwctl encrypt ENCRYPTION_LABEL` encrypts a value under the password for the
   given encryption label, producing a `WWENC[v1:ENCRYPTION_LABEL:BASE64]`
   ciphertext suitable for committing in place of a plaintext secret.
