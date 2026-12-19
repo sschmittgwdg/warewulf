@@ -36,7 +36,7 @@ nodes:
 	}{
 		"power cycle": {
 			args:     []string{"--show", "n01"},
-			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power cycle`,
+			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power cycle`,
 		},
 	}
 
@@ -89,7 +89,7 @@ nodes:
 		},
 		"a node with an address and one without": {
 			args:     []string{"--show", "n01,n02"},
-			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power cycle`,
+			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power cycle`,
 		},
 	}
 
@@ -105,7 +105,7 @@ nodes:
 
 			assert.Error(t, err)
 			assert.Contains(t, buf.String(), "n02: No IPMI IP address")
-			assert.NotContains(t, buf.String(), `ipmitool -U "admin" -P "admin" chassis power cycle`)
+			assert.NotContains(t, buf.String(), `ipmitool -U "admin" -E chassis power cycle`)
 			if tt.expected != "" {
 				assert.Contains(t, buf.String(), tt.expected)
 			}

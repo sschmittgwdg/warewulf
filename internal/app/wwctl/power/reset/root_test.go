@@ -36,7 +36,7 @@ nodes:
 	}{
 		"power reset": {
 			args:     []string{"--show", "n01"},
-			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power reset`,
+			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power reset`,
 		},
 	}
 	for name, tt := range tests {
@@ -97,29 +97,29 @@ nodes:
 		"@rack1 expands to profile-inherited group": {
 			args: []string{"--show", "@rack1"},
 			expected: []string{
-				`10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power reset`,
-				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -P "admin" chassis power reset`,
+				`10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power reset`,
+				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -E chassis power reset`,
 			},
 		},
 		"@admin expands to per-node groups field": {
 			args: []string{"--show", "@admin"},
 			expected: []string{
-				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -P "admin" chassis power reset`,
+				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -E chassis power reset`,
 			},
 		},
 		"@all expands to every node": {
 			args: []string{"--show", "@all"},
 			expected: []string{
-				`10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power reset`,
-				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -P "admin" chassis power reset`,
-				`10.10.10.12: ipmitool -H 10.10.10.12 -U "admin" -P "admin" chassis power reset`,
+				`10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power reset`,
+				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -E chassis power reset`,
+				`10.10.10.12: ipmitool -H 10.10.10.12 -U "admin" -E chassis power reset`,
 			},
 		},
 		"mix plain and group dedupes": {
 			args: []string{"--show", "n01", "@admin"},
 			expected: []string{
-				`10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power reset`,
-				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -P "admin" chassis power reset`,
+				`10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power reset`,
+				`10.10.10.11: ipmitool -H 10.10.10.11 -U "admin" -E chassis power reset`,
 			},
 		},
 	}
@@ -174,7 +174,7 @@ nodes:
 		},
 		"a node with an address and one without": {
 			args:     []string{"--show", "n01,n02"},
-			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -P "admin" chassis power reset`,
+			expected: `10.10.10.10: ipmitool -H 10.10.10.10 -U "admin" -E chassis power reset`,
 		},
 	}
 
@@ -190,7 +190,7 @@ nodes:
 
 			assert.Error(t, err)
 			assert.Contains(t, buf.String(), "n02: No IPMI IP address")
-			assert.NotContains(t, buf.String(), `ipmitool -U "admin" -P "admin" chassis power reset`)
+			assert.NotContains(t, buf.String(), `ipmitool -U "admin" -E chassis power reset`)
 			if tt.expected != "" {
 				assert.Contains(t, buf.String(), tt.expected)
 			}

@@ -42,7 +42,7 @@ func Test_Ipmitool(t *testing.T) {
 					Password: "calvin",
 				},
 			},
-			cmdStr: `ipmitool -H 0.0.0.0 -U "root" -P "calvin" chassis power status`,
+			cmdStr: `ipmitool -H 0.0.0.0 -U "root" -E chassis power status`,
 		},
 		// an explicit interface is an intentional choice of transport, so it is
 		// honoured even without an address
@@ -69,7 +69,7 @@ func Test_Ipmitool(t *testing.T) {
 					Password:   "calvin",
 				},
 			},
-			cmdStr: `ipmitool -I lanplus -e "~" -p 687 -H 192.168.1.100 -U "root" -P "calvin" chassis power status`,
+			cmdStr: `ipmitool -I lanplus -e "~" -p 687 -H 192.168.1.100 -U "root" -E chassis power status`,
 		},
 		"nobmc PowerStatus full": {
 			bmc: TemplateStruct{
@@ -134,7 +134,9 @@ func Test_IpmitoolDecryptsPassword(t *testing.T) {
 
 	cmdStr, err := bmc.getCommand()
 	require.NoError(t, err)
-	assert.Equal(t, `ipmitool -H 192.168.1.100 -U "root" -P "correct horse battery staple" chassis power status`, cmdStr)
+	assert.Equal(t, `ipmitool -H 192.168.1.100 -U "root" -E chassis power status`, cmdStr)
+	cmd := bmc.shellCommand(cmdStr)
+	assert.Contains(t, cmd.Env, "IPMI_PASSWORD="+password)
 }
 
 func Test_IpmitoolRejectsTruncatedPassword(t *testing.T) {
