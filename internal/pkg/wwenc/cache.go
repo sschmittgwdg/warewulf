@@ -16,6 +16,14 @@ const maxCachedKeys = 256
 
 // keyCache memoizes derived AEADs so a ciphertext shared by many nodes is
 // derived once per process. A per-node ciphertext still pays one derivation.
+//
+// This deliberately simple cache suits a small working set of shared profile
+// secrets. A large, heterogeneous site may have more than 256 active per-node
+// ciphertexts: put then clears useful entries, and concurrent misses for one
+// key can repeat the expensive derivation. If measurements show that workload,
+// retain the bound but evict one old entry, coalesce in-flight derivations for
+// the same key, and reuse one decrypted node context across all templates in an
+// overlay build. Unique per-node ciphertexts still require one cold derivation.
 type keyCache struct {
 	mu      sync.Mutex
 	entries map[keyCacheKey]cipher.AEAD
