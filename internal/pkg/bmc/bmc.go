@@ -101,7 +101,7 @@ func (tstruct *TemplateStruct) getCommand() (cmdStr string, err error) {
 
 }
 
-func (tstruct *TemplateStruct) shellCommand(cmdStr string) *exec.Cmd {
+func (tstruct *TemplateStruct) commandWithPasswordEnv(cmdStr string) *exec.Cmd {
 	cmd := exec.Command("/bin/sh", "-c", cmdStr)
 	if tstruct.Password != "" {
 		cmd.Env = append(os.Environ(), "IPMI_PASSWORD="+tstruct.Password)
@@ -117,7 +117,7 @@ func (tstruct *TemplateStruct) runCommand() ([]byte, error) {
 	if tstruct.ShowOnly {
 		return []byte(cmdStr), nil
 	}
-	return tstruct.shellCommand(cmdStr).CombinedOutput()
+	return tstruct.commandWithPasswordEnv(cmdStr).CombinedOutput()
 }
 
 func (tstruct *TemplateStruct) runInteractiveCommand() (err error) {
@@ -125,7 +125,7 @@ func (tstruct *TemplateStruct) runInteractiveCommand() (err error) {
 	if err != nil {
 		return err
 	}
-	cmd := tstruct.shellCommand(cmdStr)
+	cmd := tstruct.commandWithPasswordEnv(cmdStr)
 	cmd.Stdout = os.Stdout
 	cmd.Stdin = os.Stdin
 	cmd.Stderr = os.Stderr

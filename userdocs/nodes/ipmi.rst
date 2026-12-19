@@ -108,7 +108,7 @@ configured with a template which defines Warewulf's IPMI behavior.
    {{ if .Port }}{{ $cmd = cat $cmd "-p" .Port }}{{ end }}
    {{ if .Ipaddr }}{{ $cmd = cat $cmd "-H" .Ipaddr }}{{ end }}
    {{ if .UserName }}{{ $cmd = cat $cmd "-U" (printf "\"%s\"" .UserName) }}{{ end }}
-   {{ if .Password }}{{ $cmd = cat $cmd "-P" (printf "\"%s\"" .Password) }}{{ end }}
+   {{ if .Password }}{{ $cmd = cat $cmd "-E" }}{{ end }}
    {{ if eq .Cmd "PowerOn" }}{{ $cmd = cat $cmd "chassis power on" }}
    {{ else if eq .Cmd "PowerOff" }}{{ $cmd = cat $cmd "chassis power off" }}
    {{ else if eq .Cmd "PowerCycle" }}{{ $cmd = cat $cmd "chassis power cycle" }}
@@ -124,6 +124,12 @@ configured with a template which defines Warewulf's IPMI behavior.
 A different template can be used to change the IPMI behavior using the
 ``--ipmitemplate`` field. Referenced templates must be located in
 ``warewulf.conf:Paths.Datadir`` (``/usr/lib/warewulf/bmc/``).
+
+Warewulf passes a configured password to the command as ``IPMI_PASSWORD``. The
+standard ``ipmitool`` template uses ``-E`` to read it from that environment
+variable, so ``--show`` and the process argument list do not contain the
+password. Custom templates should do the same. Interpolating ``.Password`` into
+the command exposes the password in the process argument list.
 
 All IPMI specific fields are accessible in the template:
 

@@ -135,7 +135,7 @@ func Test_IpmitoolDecryptsPassword(t *testing.T) {
 	cmdStr, err := bmc.getCommand()
 	require.NoError(t, err)
 	assert.Equal(t, `ipmitool -H 192.168.1.100 -U "root" -E chassis power status`, cmdStr)
-	cmd := bmc.shellCommand(cmdStr)
+	cmd := bmc.commandWithPasswordEnv(cmdStr)
 	assert.Contains(t, cmd.Env, "IPMI_PASSWORD="+password)
 }
 
